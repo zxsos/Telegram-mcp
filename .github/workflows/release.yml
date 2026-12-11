@@ -28,14 +28,26 @@ jobs:
           - os: ubuntu-latest
             target: x86_64-unknown-linux-musl
             name: telegram-mcp-linux-x86_64-musl
+          # Linux ARM64 (glibc, native arm64 runner)
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            name: telegram-mcp-linux-arm64
           # macOS ARM64 (M1/M2/M3)
           - os: macos-latest
             target: aarch64-apple-darwin
             name: telegram-mcp-macos-arm64
+          # macOS x86_64 (Intel)
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+            name: telegram-mcp-macos-intel
           # Windows x86_64
           - os: windows-latest
             target: x86_64-pc-windows-msvc
             name: telegram-mcp-windows-x86_64.exe
+          # Windows ARM64
+          - os: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            name: telegram-mcp-windows-arm64.exe
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -98,5 +110,8 @@ jobs:
             --title "Nightly build ($TAG)" \
             dist/telegram-mcp-linux-x86_64-bin#telegram-mcp-linux \
             dist/telegram-mcp-linux-x86_64-musl-bin#telegram-mcp-musl \
+            dist/telegram-mcp-linux-arm64-bin#telegram-mcp-linux-arm64 \
             dist/telegram-mcp-macos-arm64-bin#telegram-mcp-macos \
-            "dist/telegram-mcp-windows-x86_64.exe-bin#telegram-mcp-windows.exe"
+            dist/telegram-mcp-macos-intel-bin#telegram-mcp-macos-intel \
+            "dist/telegram-mcp-windows-x86_64.exe-bin#telegram-mcp-windows.exe" \
+            "dist/telegram-mcp-windows-arm64.exe-bin#telegram-mcp-windows-arm64.exe"
